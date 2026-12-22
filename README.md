@@ -1,4 +1,4 @@
-# ComfyUI-APIMODELS — Every Image & Video Model in One Zero-VRAM Pack
+# ComfyUI-APIMODELS — Every Image, Video, Audio & 3D Model in One Zero-VRAM Pack
 
 **Languages:** **English** · [简体中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md)  
 **Try Free ($0.20 Trial Credit):** [apimodels.app/access/kling-4-5-free](https://apimodels.app/access/kling-4-5-free) · **Pricing vs fal.ai:** [apimodels.app/access/fal-ai-alternative](https://apimodels.app/access/fal-ai-alternative) · **Hosted MCP:** [apimodels.app/mcp](https://apimodels.app/mcp)
@@ -24,6 +24,9 @@ Already using **ComfyUI-Kling-4-5**, **ComfyUI-HappyWan** or **comfyui-nano-bana
 | **`APIMODELS Audio (speech / music)`** | Text-to-speech (cloned voices too), music, sound effects. | `AUDIO`, URL, cost line |
 | **`APIMODELS Text (LLM)`** | Gemini, GPT, Claude, DeepSeek and others, e.g. to write prompts or describe a connected image. | `STRING` |
 | **`APIMODELS Balance & Quota`** | Account balance and what is left of this key's spending limit. Free. | balance, spendable, report |
+| **`APIMODELS Hunyuan 3D (3.6 / Flash)`** | Text, `IMAGE` tensor, or up to 8 multi-views → GLB + OBJ zip + optional FBX / STL / USDZ (`2K/4K/8K` same price). | local GLB path, URL, `files_json`, `task_id` |
+| **`APIMODELS Tripo 3D (H3.5 / H3.1 / P1 / P2)`** | Up to 5M faces (H3.5), `$0.14` text drafts & part segmentation (H3.1), ≤20K low-poly (P1), native quad mesh (P2). | local GLB path, URL, `files_json`, `task_id` |
+| **`APIMODELS Seed3D 3.0 (7 Formats incl. 3MF/USD)`** | ByteDance image-to-3D across 5 geometry tiers (`low`–`ultra`, 10K–3.5M faces), 4K/8K PBR, exporting **GLB, OBJ, FBX, USD, USDZ, 3MF, STL**. | local 3D path, URL, `files_json`, `task_id` |
 
 After each run the node shows what the task cost and the balance left. Model-specific options go into `extra_json`, passed to the API as-is, e.g. `{"quality": "high"}` or `{"draft_task_id": "..."}` (see each model's page in the [docs](https://apimodels.app/docs)).
 
