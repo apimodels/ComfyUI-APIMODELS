@@ -1,19 +1,14 @@
 """
-ComfyUI-APIMODELS — Unified Zero-VRAM ComfyUI Custom Node Suite for APIMODELS (https://apimodels.app).
+ComfyUI-APIMODELS — the four model-specific nodes of v1.0 (https://apimodels.app).
 
-One API key (and shared OAuth credentials at ~/.apimodels/credentials.json from `npx -y apimodels-mcp login`)
-connects local or cloud ComfyUI canvases to 195+ commercial video & image endpoints with $0.00 failed-task billing:
+They are kept so that workflows saved with v1.0 keep working. For any other model use the general nodes in
+nodes.py (APIMODELS Image / APIMODELS Video), whose model list is the live list of the site.
 
-  1. APIMODELSUnifiedVideoNode     — Switch across Kling 4.5 ($0.04165/s 480p promo), PixVerse V7 (3–60s 2K),
-                                     HappyWan (2–45s), Seedance 2.5 / Flash, MiniMax H3 Lite ($0.01/s), and
-                                     Wan 3.0 Spicy with optional automatic CONTENT_MODERATION fallback!
-  2. APIMODELSKling45DraftUpgrade  — Promote any winning 14-day Kling 4.5 480p draft taskId to frame-locked 1080p.
-  3. APIMODELSPixVerseV7MultiRef   — 3–60s native 2K PixVerse V7 with 0.1s [0.0s] timestamps & up to 4 IMAGE tensors / 9 URLs.
-  4. APIMODELSKeyframeImageNode    — Generate 1K–8K keyframes via Nano Banana 3 (native RGBA) or Seedream 5.0 Pro Spicy
-                                     and return a ready-to-wire ComfyUI IMAGE tensor + hosted HTTPS URL.
-
-Docs: https://apimodels.app/docs
-Free $0.20 Signup Credit: https://apimodels.app/access/kling-4-5-free
+  1. APIMODELSUnifiedVideoNode     — Kling 4.5, PixVerse V7, HappyWan, Seedance 2.5, MiniMax H3 Lite, Wan Spicy,
+                                     with an optional automatic retry on wan-3.0-spicy after CONTENT_MODERATION.
+  2. APIMODELSKling45DraftUpgrade  — upgrade a Kling 4.5 480p draft (draft_task_id) to 1080p.
+  3. APIMODELSPixVerseV7MultiRef   — PixVerse V7 with @image references.
+  4. APIMODELSKeyframeImageNode    — a keyframe as a ComfyUI IMAGE plus its URL.
 """
 
 from __future__ import annotations
@@ -24,13 +19,19 @@ import json
 import os
 import tempfile
 import time
-import urllib.error
-import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-VIDEO_ENDPOINT = "https://api.apimodels.app/v1/video/generations"
-IMAGE_ENDPOINT = "https://api.apimodels.app/v1/images/generations"
+try:
+    from . import apimodels_net as net
+except ImportError:  # legacy.py run on its own
+    import apimodels_net as net  # type: ignore
+
+USER_AGENT = "ComfyUI-APIMODELS/1.1.0 (+https://github.com/apimodels/ComfyUI-APIMODELS)"
+
+API_BASE = os.environ.get("APIMODELS_BASE_URL", "https://api.apimodels.app/v1").rstrip("/")  # as in client.py
+VIDEO_ENDPOINT = f"{API_BASE}/video/generations"
+IMAGE_ENDPOINT = f"{API_BASE}/images/generations"
 
 VIDEO_MODELS = [
     "kling-4.5",
@@ -60,19 +61,20 @@ ASPECT_RATIOS = ["16:9", "9:16", "21:9", "4:3", "1:1", "3:4", "adaptive"]
 
 
 def resolve_api_key(api_key: str = "") -> str:
-    key = (api_key or "").strip() or os.environ.get("APIMODELS_API_KEY", "").strip()
+    """The key typed into the node, else the one the general nodes use (ComfyUI Settings -> APIMODELS,
+    APIMODELS_API_KEY, ~/.apimodels/credentials.json, config.json)."""
+    key = (api_key or "").strip()
     if not key:
-        cred_path = Path.home() / ".apimodels" / "credentials.json"
-        if cred_path.is_file():
-            try:
-                data = json.loads(cred_path.read_text(encoding="utf-8"))
-                key = str(data.get("apiKey") or data.get("api_key") or "").strip()
-            except Exception:
-                pass
+        try:
+            from . import client
+
+            key = client.find_api_key()[0]
+        except ImportError:  # legacy.py run on its own
+            key = os.environ.get("APIMODELS_API_KEY", "").strip()
     if not key:
         raise ValueError(
-            "Missing APIMODELS API key. Set APIMODELS_API_KEY, run `npx -y apimodels-mcp login`, "
-            "or claim $0.20 free credit at https://apimodels.app/access/kling-4-5-free"
+            "Missing APIMODELS API key. Paste it in ComfyUI Settings -> APIMODELS, set APIMODELS_API_KEY, "
+            "or run `npx -y apimodels-mcp login`. Create a key at https://apimodels.app/console/api-keys"
         )
     return key
 
@@ -115,19 +117,10 @@ def _bytes_to_tensor(raw_bytes: bytes) -> Any:
 
 
 def _http_json(method: str, url: str, key: str, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
-    headers = {
-        "Authorization": f"Bearer {key}",
-        "Content-Type": "application/json",
-        "User-Agent": "ComfyUI-APIMODELS/1.0 (+https://github.com/apimodels/ComfyUI-APIMODELS)",
-    }
-    data = json.dumps(payload).encode("utf-8") if payload is not None else None
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"APIMODELS HTTP {exc.code}: {detail}") from exc
+    # Retries, the backup addresses and "never submit the same generation twice" are in apimodels_net.py.
+    if method == "POST":
+        return net.submit(url, key, payload or {}, USER_AGENT)
+    return net.get_json(url, key, USER_AGENT, patience=180)
 
 
 def _poll_task(
@@ -153,9 +146,7 @@ def _poll_task(
 
 def _download_media(url: str, prefix: str, ext: str) -> str:
     out_path = _output_dir() / f"{prefix}_{int(time.time())}.{ext}"
-    req = urllib.request.Request(url, headers={"User-Agent": "ComfyUI-APIMODELS/1.0"})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        out_path.write_bytes(resp.read())
+    net.download(url, USER_AGENT, timeout=120, to_path=str(out_path))
     return str(out_path)
 
 
@@ -443,9 +434,7 @@ class APIMODELSKeyframeImageNode:
 
         if not image_url:
             raise RuntimeError(f"Image generation returned no URL: {created}")
-        req = urllib.request.Request(image_url, headers={"User-Agent": "ComfyUI-APIMODELS/1.0"})
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            raw = resp.read()
+        raw = net.download(image_url, USER_AGENT, timeout=90)
         return (_bytes_to_tensor(raw), image_url, task_id)
 
 

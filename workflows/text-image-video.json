@@ -1,0 +1,77 @@
+{
+ "1": {
+  "class_type": "APIMODELSText",
+  "_meta": {
+   "title": "Write the prompt"
+  },
+  "inputs": {
+   "model": "gemini-3-flash-preview",
+   "prompt": "Write one vivid image prompt (max 60 words) for a product shot of a ceramic coffee cup at sunrise. Reply with the prompt only.",
+   "max_tokens": 300,
+   "temperature": 0.8,
+   "seed": 1
+  }
+ },
+ "2": {
+  "class_type": "APIMODELSImage",
+  "_meta": {
+   "title": "Draw the first frame"
+  },
+  "inputs": {
+   "model": "nano-banana-3",
+   "prompt": [
+    "1",
+    0
+   ],
+   "aspect_ratio": "16:9",
+   "resolution": "1K",
+   "seed": 1,
+   "extra_json": ""
+  }
+ },
+ "3": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "2",
+    0
+   ]
+  }
+ },
+ "4": {
+  "class_type": "APIMODELSVideo",
+  "_meta": {
+   "title": "Animate it"
+  },
+  "inputs": {
+   "model": "seedance-2.0-fast",
+   "prompt": "slow push-in, steam rising from the cup, warm morning light",
+   "duration": 5,
+   "aspect_ratio": "auto",
+   "resolution": "720p",
+   "generate_audio": "model default",
+   "seed": 1,
+   "first_frame": [
+    "2",
+    0
+   ],
+   "extra_json": ""
+  }
+ },
+ "5": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "4",
+    0
+   ],
+   "filename_prefix": "video/apimodels",
+   "format": "auto",
+   "codec": "auto"
+  }
+ },
+ "6": {
+  "class_type": "APIMODELSBalance",
+  "inputs": {}
+ }
+}

@@ -1,59 +1,99 @@
-# ComfyUI-APIMODELS — All-in-One Zero-VRAM Video, Spicy Fallback & 8K Keyframe Nodes
+# ComfyUI-APIMODELS — Every Image & Video Model in One Zero-VRAM Pack
 
 **Languages:** **English** · [简体中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md)  
 **Try Free ($0.20 Trial Credit):** [apimodels.app/access/kling-4-5-free](https://apimodels.app/access/kling-4-5-free) · **Pricing vs fal.ai:** [apimodels.app/access/fal-ai-alternative](https://apimodels.app/access/fal-ai-alternative) · **Hosted MCP:** [apimodels.app/mcp](https://apimodels.app/mcp)
 
-Zero-dependency **ComfyUI custom nodes** connecting any local or cloud ComfyUI canvas (`0 GB` local GPU VRAM overhead, Python stdlib `urllib.request` only) to **Kling 4.5 Preview**, **PixVerse V7 (60s 2K)**, **Alibaba HappyWan (Wan 4.0 45s)**, **ByteDance Seedance 2.5 / Flash**, **Wan 3.0 Spicy (relaxed-moderation automatic fallback)**, **MiniMax H3 Lite (`$0.01/s`)**, and **Nano Banana 3 / Seedream 5.0 Pro Spicy** through one unified [APIMODELS (`apimodels.app`)](https://apimodels.app) API key.
+**One pack, one API key, no GPU.** Install this pack once and every image and video model on [APIMODELS (`apimodels.app`)](https://apimodels.app) is in your ComfyUI canvas — 50 image models and 70+ video models today, including **Kling 4.5**, **Seedance 2.0 / 2.5 / 2.6**, **PixVerse V7**, **HappyWan (Wan 4.0)**, **Veo 3.1**, **Wan 3.0 Spicy**, **MiniMax H3**, **Nano Banana 3**, **GPT Image 2 / 2.6**, **Seedream 5** and **Qwen Image** — plus speech, music and language models.
 
-- **New accounts receive `$0.20` free trial credit** (no credit card, no subscription) — enough to run a complete **3-second 480p watermark-free Kling 4.5 video with stereo audio (`$0.125` promo)** or a **3-second PixVerse V7 clip (`$0.129`)** plus **3 Nano Banana 3 images (`$0.02` each)**.
-- **Automatic `CONTENT_MODERATION` Recovery**: Toggle `auto_fallback_to_wan_spicy = True` on `APIMODELS Video Generator` — if a strict commercial safety filter blocks an action, thriller, or mature drama shot (`$0.00` charged on the refused call!), the node automatically retries on **`wan-3.0-spicy`** without breaking your ComfyUI queue.
+- **No more one pack per model.** The model dropdown is the live model list of the site (`GET /v1/models`), so a newly launched model appears after a ComfyUI restart, without updating the pack.
+- **Nothing runs on your machine**: `0 GB` VRAM, no extra `pip` packages (Python standard library only). Calls are billed to your prepaid balance; failed and refused tasks cost `$0.00`.
+- **New accounts receive `$0.20` free trial credit** (no credit card, no subscription) — enough for a 3-second 480p Kling 4.5 video with audio (`$0.195`), or a 3-second PixVerse V7 clip (`$0.129`) plus 3 Nano Banana 3 images (`$0.02` each).
+
+Already using **ComfyUI-Kling-4-5**, **ComfyUI-HappyWan** or **comfyui-nano-banana-3**? This pack reaches the same models. Those packs stay available for their model-specific helper nodes (anime sakuga builder, 70-asset reference, layer split and SVG export).
 
 ---
 
-## Included ComfyUI Nodes
+## Nodes
+
+### General nodes: any model
+
+| Node | What it does | Outputs |
+| :--- | :--- | :--- |
+| **`APIMODELS Image (generate / edit)`** | Text-to-image, or edit / combine connected images, with any image model. Connect a `MASK` to inpaint. | `IMAGE`, alpha `MASK`, URLs, cost line |
+| **`APIMODELS Video`** | Any video model: text-to-video, first / last frame, reference images, an `AUDIO` input for lip-sync, and a `VIDEO` input (up to 100 MB) for edit, extend, lip-sync, upscale and subtitle removal. | `VIDEO` (wire it to Save Video), URL, file path, cost line |
+| **`APIMODELS Audio (speech / music)`** | Text-to-speech (cloned voices too), music, sound effects. | `AUDIO`, URL, cost line |
+| **`APIMODELS Text (LLM)`** | Gemini, GPT, Claude, DeepSeek and others, e.g. to write prompts or describe a connected image. | `STRING` |
+| **`APIMODELS Balance & Quota`** | Account balance and what is left of this key's spending limit. Free. | balance, spendable, report |
+
+After each run the node shows what the task cost and the balance left. Model-specific options go into `extra_json`, passed to the API as-is, e.g. `{"quality": "high"}` or `{"draft_task_id": "..."}` (see each model's page in the [docs](https://apimodels.app/docs)).
+
+### Model-specific nodes (from v1.0, still included)
+
+Workflows saved with v1.0 keep working unchanged.
 
 | Node Display Name | Category | Highlights |
 | :--- | :--- | :--- |
-| **`APIMODELS Video Generator (Kling 4.5 / PixVerse V7 / HappyWan / Wan Spicy Fallback)`** | `APIMODELS (Video & Spicy)` | Switch across 11 flagship video endpoints from one dropdown, wire ComfyUI `IMAGE` tensors as `first_frame` / `last_frame`, and auto-fallback to `wan-3.0-spicy` on `CONTENT_MODERATION` (`$0` wasted). |
-| **`APIMODELS Kling 4.5 Draft -> 1080p Upgrade (draft_task_id)`** | `APIMODELS (Video & Spicy)` | Wire `task_id` from a 480p Kling 4.5 draft (`$0.04165/s` promo through Dec 21) and promote only winning takes to frame-locked 1080p (`$0.16745/s` promo) within 14 days — saving **41.8%–65.1%** on multi-take batches. |
-| **`APIMODELS PixVerse V7 60s 2K & @image Multi-Ref`** | `APIMODELS (Video & Spicy)` | 3–60s single-pass clips up to Native 2K (`$0.043–$0.32/s`), `0.1s` `[0.0s]` timestamp cuts, and up to 9 `@image1..@image9` references + synced audio at **`$0.00` surcharge**. |
-| **`APIMODELS Keyframe Generator (Nano Banana 3 / Seedream Spicy)`** | `APIMODELS (Image & Keyframes)` | Generate 1K–4K character sheets or relaxed-moderation keyframes (`nano-banana-3` from `$0.02/img` or `seedream-5.0-pro-spicy` from `$0.05/img`) and output a native ComfyUI `IMAGE` tensor directly into any video node. |
+| **`APIMODELS Video Generator (Kling 4.5 / PixVerse V7 / HappyWan / Wan Spicy Fallback)`** | `APIMODELS (Video & Spicy)` | 11 video models in one dropdown, `IMAGE` tensors as `first_frame` / `last_frame`, and an optional automatic retry on `wan-3.0-spicy` when a model refuses a prompt with `CONTENT_MODERATION` (the refused call costs `$0.00`). |
+| **`APIMODELS Kling 4.5 Draft -> 1080p Upgrade (draft_task_id)`** | `APIMODELS (Video & Spicy)` | Wire the `task_id` of a 480p Kling 4.5 draft and upgrade only the takes you keep to frame-locked 1080p, within 14 days. |
+| **`APIMODELS PixVerse V7 60s 2K & @image Multi-Ref`** | `APIMODELS (Video & Spicy)` | 3–60s clips up to native 2K, `[0.0s]` timestamp cuts, and up to 9 `@image1..@image9` references with synced audio at no surcharge. |
+| **`APIMODELS Keyframe Generator (Nano Banana 3 / Seedream Spicy)`** | `APIMODELS (Image & Keyframes)` | A keyframe as a ComfyUI `IMAGE` plus its hosted URL, ready for any video node. |
 
-Ready-to-import workflow JSON: [`./workflows/apimodels_keyframe_to_video_with_spicy_fallback.json`](./workflows/apimodels_keyframe_to_video_with_spicy_fallback.json).
-
----
-
-## Verified Per-Second & Per-Image Pricing (`$0.00` on Failed / Refused Jobs)
-
-| Model ID | Capabilities & Duration | Live Rate on APIMODELS (Dec 2026) | Documentation & Guides |
-| :--- | :--- | :--- | :--- |
-| **`kling-4.5`** (`kling-4.5-preview`) | 3–45s + 44.1 kHz stereo audio + `draft_task_id` 1080p upgrade | **$0.04165/s** (480p) · **$0.16745/s** (1080p) *through Dec 21 (`15%` below official; reg. `$0.065`/`$0.25`)* | [API Docs](https://apimodels.app/docs/kling-4-5) · [Pricing vs fal](https://apimodels.app/access/kling-4-5-api-pricing) · [Free Trial Guide](https://apimodels.app/access/kling-4-5-free) |
-| **`pixverse-v7`** (`pixverse-7`) | 3–60s + Native 2K + `0.1s` `[0.0s]` cuts + 1–9 `@image` refs | **$0.043/s** (480p) · **$0.085/s** (720p) · **$0.17/s** (1080p) · **$0.32/s** (2K) *(`$0` audio/ref fee)* | [API Docs](https://apimodels.app/docs/pixverse-v7) · [60s 2K Cost Table](https://apimodels.app/access/pixverse-v7-api-pricing) |
-| **`happywan`** / **`happywan-prime`** | 2–45s + 70 multimodal refs + 1080P video edit/extend | **$0.05/s** (480P) · **$0.10/s** (720P) · **$0.20/s** (1080P) *(58–70% below Seedance 2.5)* | [API Docs](https://apimodels.app/docs/happywan) · [45s Prompt Guide](https://apimodels.app/happywan-guide) |
-| **`seedance-2.5`** / **`seedance-2.5-flash`** | 4–30s + 50 refs + `asset://` character reuse (1:1 ready for 2.6) | Flash **$0.091/s** (480p) / **$0.195/s** (720p) · 2.5 **$0.120–$0.669/s** | [API Docs](https://apimodels.app/docs/seedance-2-5) · [Seedance 2.6 4K Brief](https://apimodels.app/access/seedance-2-6-api) |
-| **`wan-3.0-spicy`** / **`wan-2.2-i2v-spicy`** | Relaxed-moderation 2–30s synced-audio video + 20 refs | `wan-3.0-spicy` **$0.06 / $0.12 / $0.24 per s** · `wan-2.2-i2v-spicy` from **$0.03/s** | [API Docs](https://apimodels.app/docs/wan-3-0-spicy) · [Relaxed-Moderation Matrix](https://apimodels.app/access/relaxed-moderation-video-api) |
-| **`minimax-h3-lite`** | 1–15s synced-audio + 9 free ref images + 3 free audio clips | **$0.01/s** (480P) · **$0.02/s** (768P) *(50–60% below official)* | [API Docs](https://apimodels.app/docs/minimax-h3-lite) |
-| **`nano-banana-3`** / **`seedream-5.0-pro-spicy`** | 0.5K–8K RGBA, 3–6 layers, SVG / relaxed-moderation 2K–4K stills | `nano-banana-3` **$0.02–$0.10/img** · `seedream-5.0-pro-spicy` **$0.05 (2K) / $0.10 (4K)** | [Nano Banana 3 Pricing](https://apimodels.app/access/nano-banana-3-api-pricing) |
+Ready-to-import workflows: [`./workflows/text-image-video.json`](./workflows/text-image-video.json) (an LLM writes the prompt → Nano Banana 3 draws the first frame → Seedance animates it) and [`./workflows/apimodels_keyframe_to_video_with_spicy_fallback.json`](./workflows/apimodels_keyframe_to_video_with_spicy_fallback.json).
 
 ---
 
 ## Installation (Zero Extra `pip` Packages)
 
-```bash
-cd ComfyUI/custom_nodes
-git clone https://github.com/apimodels/ComfyUI-APIMODELS.git
-# Restart ComfyUI
-```
+- **ComfyUI-Manager**: search **APIMODELS** and click Install.
+- **comfy-cli**: `comfy node install comfyui-apimodels`
+- **Manual**:
+  ```bash
+  cd ComfyUI/custom_nodes
+  git clone https://github.com/apimodels/ComfyUI-APIMODELS.git
+  # Restart ComfyUI
+  ```
 
-### Authentication (3 Options)
+### API key
 
-1. **One-click browser OAuth** (shared with Claude Code, Cursor & ChatGPT MCP):
-   ```bash
-   npx -y apimodels-mcp login
-   ```
-   Writes `~/.apimodels/credentials.json`, automatically detected by every node.
-2. **Environment variable**: `export APIMODELS_API_KEY="sk_..."`
-3. **Node widget**: paste your `sk_...` key from [apimodels.app/console/api-keys](https://apimodels.app/console/api-keys).
+1. Create a key at [apimodels.app/console/api-keys](https://apimodels.app/console/api-keys).
+2. In ComfyUI open **Settings → APIMODELS** and paste it. All nodes of this pack use it.
+
+The key is stored in your ComfyUI user settings on this machine, never in a workflow, so sharing a workflow or an image does not leak it. Other ways that work too:
+
+- **Environment variable**: `export APIMODELS_API_KEY="sk_..."`
+- **One-click browser login** (shared with Claude Code, Cursor & ChatGPT MCP): `npx -y apimodels-mcp login` writes `~/.apimodels/credentials.json`, which the nodes read.
+- The model-specific nodes also have an `api_key` field of their own.
+
+To give ComfyUI its own budget, set a spending limit on the key in the console; the Balance & Quota node shows what is left.
+
+---
+
+## Networks where the API is hard to reach, e.g. mainland China without a VPN (v1.1.0+)
+
+Every request is retried, and when `api.apimodels.app` does not answer, the nodes switch by themselves to our backup addresses `apimodels.app` and `cn.apimodels.app`; result downloads do the same. A generation is never submitted, or charged, twice. Nothing to set up: update to v1.1.0.
+
+## Tips
+
+- **seed** only decides whether ComfyUI runs the node again (identical inputs reuse the last result). To send a seed to a model that takes one, put it in `extra_json`: `{"seed": 42}`.
+- A value a model does not accept (a resolution, a duration) comes back as a clear error and costs nothing.
+- **Cancel** in ComfyUI stops waiting at once; a task that already started keeps running on our side and is billed only if it completes.
+- Video and audio results are also saved in `ComfyUI/output/apimodels/`.
+
+---
+
+## Prices of the models most used here (`$0.00` on failed / refused jobs)
+
+Checked against the live price list on Dec 22, 2026. Current prices of every model: [apimodels.app/models](https://apimodels.app/models).
+
+| Model ID | Capabilities & Duration | Rate on APIMODELS | Documentation & Guides |
+| :--- | :--- | :--- | :--- |
+| **`kling-4.5`** (`kling-4.5-preview`) | 3–45s + 44.1 kHz stereo audio + `draft_task_id` 1080p upgrade | **$0.065/s** (480p) · **$0.25/s** (1080p) | [API Docs](https://apimodels.app/docs/kling-4-5) · [Pricing vs fal](https://apimodels.app/access/kling-4-5-api-pricing) · [Free Trial Guide](https://apimodels.app/access/kling-4-5-free) |
+| **`pixverse-v7`** | 3–60s + Native 2K + `[0.0s]` cuts + 1–9 `@image` refs | **$0.043/s** (480p) · **$0.085/s** (720p) · **$0.17/s** (1080p) · **$0.32/s** (2K) *(`$0` audio/ref fee)* | [API Docs](https://apimodels.app/docs/pixverse-v7) · [60s 2K Cost Table](https://apimodels.app/access/pixverse-v7-api-pricing) |
+| **`happywan`** / **`happywan-prime`** | 2–45s + 70 multimodal refs + 1080P video edit/extend | `happywan` **$0.05/s** (480P) · **$0.10/s** (720P) · **$0.20/s** (1080P) | [API Docs](https://apimodels.app/docs/happywan) · [45s Prompt Guide](https://apimodels.app/happywan-guide) |
+| **`seedance-2.5`** / **`seedance-2.5-flash`** | 4–30s + 50 refs + `asset://` character reuse | Flash **$0.091/s** (480p) / **$0.195/s** (720p) · 2.5: see docs | [API Docs](https://apimodels.app/docs/seedance-2-5) · [Seedance 2.6 4K Brief](https://apimodels.app/access/seedance-2-6-api) |
+| **`wan-3.0-spicy`** / **`wan-2.2-i2v-spicy`** | Relaxed-moderation 2–30s synced-audio video + 20 refs | `wan-3.0-spicy` **$0.06 / $0.12 / $0.24 per s** · `wan-2.2-i2v-spicy` from **$0.03/s** | [API Docs](https://apimodels.app/docs/wan-3-0-spicy) · [Relaxed-Moderation Matrix](https://apimodels.app/access/relaxed-moderation-video-api) |
+| **`minimax-h3-lite`** | 1–15s synced-audio + 9 ref images + 3 audio clips | **$0.01/s** (480P) · **$0.02/s** (768P) | [API Docs](https://apimodels.app/docs/minimax-h3-lite) |
+| **`nano-banana-3`** / **`seedream-5.0-pro-spicy`** | 0.5K–8K RGBA, 3–6 layers, SVG / relaxed-moderation stills | `nano-banana-3` **$0.02–$0.10/img** · `seedream-5.0-pro-spicy` from **$0.05/img** | [Nano Banana 3 Pricing](https://apimodels.app/access/nano-banana-3-api-pricing) |
 
 ---
 

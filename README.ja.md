@@ -1,7 +1,10 @@
-# ComfyUI-APIMODELS — ゼロVRAM統合動画・緩和モデレーション自動切替カスタムノード
+# ComfyUI-APIMODELS — 画像・動画の全モデルを1つのパックで（VRAM不要）
 
 [English](./README.md) · [简体中文](./README.zh-CN.md) · [Русский](./README.ru.md) · [$0.20 無料トライアル](https://apimodels.app/access/kling-4-5-free)
 
-追加 `pip` パッケージ不要の **ComfyUI 統合カスタムノード**。1つの [APIMODELS (`apimodels.app`)](https://apimodels.app/ja) APIキーで、**Kling 4.5 Preview（12/21迄 公式比15%OFF `$0.04165/秒`〜 & 14日間 1080p昇格）**、**PixVerse V7（最大60秒・ネイティブ2K・1〜9枚の `@image` 参照無料）**、**HappyWan（Wan 4.0・45秒）**、**Seedance 2.5 / Flash**、**Wan 3.0 Spicy（`CONTENT_MODERATION` 拒否時に `$0` 課金で自動フォールバック）**、**Nano Banana 3** をローカル ComfyUI グラフから直接実行できます。
+追加 `pip` パッケージ不要の **ComfyUI カスタムノード**。このパック1つと [APIMODELS (`apimodels.app`)](https://apimodels.app/ja) のAPIキー1つで、サイト上のすべての画像モデル（50種）と動画モデル（70種以上）をローカルの ComfyUI から直接実行できます：**Kling 4.5**、**Seedance 2.0 / 2.5 / 2.6**、**PixVerse V7（最大60秒・ネイティブ2K）**、**HappyWan（Wan 4.0・45秒）**、**Veo 3.1**、**Wan 3.0 Spicy**、**Nano Banana 3**、**GPT Image 2** など。モデル一覧はサイトから自動取得されるため、新しいモデルは ComfyUI を再起動するだけで選べます。失敗・拒否されたタスクの課金は `$0` です。
 
+- 汎用ノード：`APIMODELS Image`（生成・編集）、`APIMODELS Video`（テキスト、最初/最後のフレーム、参照画像、音声入力、動画入力）、`APIMODELS Audio`、`APIMODELS Text (LLM)`、`APIMODELS Balance & Quota`。
+- v1.0 のモデル専用ノード（`CONTENT_MODERATION` 拒否時に `wan-3.0-spicy` へ自動フォールバックする動画ノードなど）も引き続き含まれます。
+- APIキーは ComfyUI の **設定 → APIMODELS** に貼り付けます。
 - 日本語API仕様書：[Kling 4.5](https://apimodels.app/ja/docs/kling-4-5) · [PixVerse V7](https://apimodels.app/ja/docs/pixverse-v7) · [HappyWan](https://apimodels.app/ja/docs/happywan) · [Seedance 2.5](https://apimodels.app/ja/docs/seedance-2-5) · [Wan 3.0 Spicy](https://apimodels.app/ja/docs/wan-3-0-spicy)
