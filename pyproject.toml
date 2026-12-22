@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-apimodels"
-description = "One pack for every APIMODELS model, no GPU needed: all 50 image and 70+ video models (Kling 4.5, Seedance, PixVerse V7, HappyWan, Veo, Wan Spicy, Nano Banana 3, GPT Image 2, Seedream) plus speech, music and LLMs, on one API key. The model list updates itself."
-version = "1.1.0"
+description = "One pack for every APIMODELS model, no GPU needed: 100+ cloud image, video, audio, LLM, and 7 native 3D mesh models (Hunyuan 3D 3.6/Flash, Tripo H3.5/H3.1/P1/P2, Seed3D 3.0 with GLB/OBJ/FBX/USDZ/3MF/STL export, plus Seedance 2.6, Kling 4.5, Muse Video 2, PixVerse V7, HappyWan, Nano Banana 3) on one API key."
+version = "1.2.0"
 license = { text = "MIT" }
 dependencies = []
 
@@ -12,5 +12,5 @@ Homepage = "https://apimodels.app"
 
 [tool.comfy]
 PublisherId = "apimodels"
-DisplayName = "ComfyUI-APIMODELS (all image & video models: Kling 4.5, Seedance, PixVerse V7, HappyWan, Nano Banana 3)"
+DisplayName = "ComfyUI-APIMODELS (Image, Video, Audio & 3D: Hunyuan 3D 3.6, Tripo, Seed3D 3.0, Seedance 2.6, Kling 4.5, Muse Video 2)"
 Icon = "https://apimodels.app/icon.png"
