@@ -1,0 +1,90 @@
+{
+ "1": {
+  "class_type": "APIMODELSImage",
+  "_meta": {
+   "title": "Character / Product Sheet (@image1 Keyframe — Nano Banana 3 $0.02)"
+  },
+  "inputs": {
+   "model": "nano-banana-3",
+   "prompt": "Clean 2D anime character turnaround sheet of a silver-haired midnight convenience-store clerk in an olive apron, crisp cel shading, expressive eyes, neutral store background",
+   "aspect_ratio": "9:16",
+   "resolution": "1K",
+   "seed": 101,
+   "extra_json": ""
+  }
+ },
+ "2": {
+  "class_type": "APIMODELSVideo",
+  "_meta": {
+   "title": "Cut A — Dreamina Seedance 2.0 Mini ($0.0225/s = $0.1125 / 5s Free-Trial Ready)"
+  },
+  "inputs": {
+   "model": "dreamina-seedance-2-0-mini",
+   "prompt": "Vertical 9:16 anime short drama cut: @image1 scans a warm bento box at the counter while rain streaks down the neon glass behind her; register beep and soft rain foley.",
+   "duration": 5,
+   "aspect_ratio": "9:16",
+   "resolution": "480p",
+   "generate_audio": "true",
+   "seed": 101,
+   "first_frame": [
+    "1",
+    0
+   ],
+   "extra_json": ""
+  }
+ },
+ "3": {
+  "class_type": "SaveVideo",
+  "_meta": {
+   "title": "Save Cut A ($0.1125)"
+  },
+  "inputs": {
+   "video": [
+    "2",
+    0
+   ],
+   "filename_prefix": "video/seedance_mini_batch_cutA",
+   "format": "auto",
+   "codec": "auto"
+  }
+ },
+ "4": {
+  "class_type": "APIMODELSVideo",
+  "_meta": {
+   "title": "Cut B — Official Direct Seedance 2.0 Fast 720p Social Reel ($0.106/s = $0.53 / 5s)"
+  },
+  "inputs": {
+   "model": "seedance-2.0-fast",
+   "prompt": "Vertical 9:16 dynamic follow shot: @image1 steps outside under the convenience store awning holding a clear umbrella as neon signs reflect in puddles; footsteps and distant thunder.",
+   "duration": 5,
+   "aspect_ratio": "9:16",
+   "resolution": "720p",
+   "generate_audio": "true",
+   "seed": 102,
+   "first_frame": [
+    "1",
+    0
+   ],
+   "extra_json": ""
+  }
+ },
+ "5": {
+  "class_type": "SaveVideo",
+  "_meta": {
+   "title": "Save Cut B (720p Social Delivery)"
+  },
+  "inputs": {
+   "video": [
+    "4",
+    0
+   ],
+   "filename_prefix": "video/seedance_fast_720p_cutB",
+   "format": "auto",
+   "codec": "auto"
+  }
+ },
+ "6": {
+  "class_type": "APIMODELSBalance",
+  "inputs": {}
+ }
+}
