@@ -1,0 +1,99 @@
+{
+ "1": {
+  "class_type": "APIMODELSImage",
+  "_meta": {
+   "title": "Keyframe (Nano Banana 3 or Seedream 5.5)"
+  },
+  "inputs": {
+   "model": "nano-banana-3",
+   "prompt": "Cinematic 35mm medium shot of a courier in a dark rain jacket standing under a neon lantern in Kyoto at dusk, wet cobblestones reflecting amber light, crisp film grain",
+   "aspect_ratio": "16:9",
+   "resolution": "2K",
+   "seed": 42,
+   "extra_json": ""
+  }
+ },
+ "2": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "1",
+    0
+   ]
+  }
+ },
+ "3": {
+  "class_type": "APIMODELSVideo",
+  "_meta": {
+   "title": "Stage 1 Draft — Seedance 2.0 Mini ($0.028/s = $0.14 / 5s)"
+  },
+  "inputs": {
+   "model": "seedance-2.0-mini",
+   "prompt": "[Shot 1 0.0s-2.2s] Low-angle push-in as rain drips off the courier's hood. [Shot 2 2.2s-5.0s] Whip-pan follow as she sprints across the lantern-lit alley; splashing footsteps and distant thunder.",
+   "duration": 5,
+   "aspect_ratio": "auto",
+   "resolution": "480p",
+   "generate_audio": "true",
+   "seed": 42,
+   "first_frame": [
+    "1",
+    0
+   ],
+   "extra_json": ""
+  }
+ },
+ "4": {
+  "class_type": "SaveVideo",
+  "_meta": {
+   "title": "Save Stage 1 Draft"
+  },
+  "inputs": {
+   "video": [
+    "3",
+    0
+   ],
+   "filename_prefix": "video/seedance_stage1_mini_draft",
+   "format": "auto",
+   "codec": "auto"
+  }
+ },
+ "5": {
+  "class_type": "APIMODELSVideo",
+  "_meta": {
+   "title": "Stage 2 Final Master — Seedance 2.6 Flash 1080p or Seedance 2.6 4K"
+  },
+  "inputs": {
+   "model": "seedance-2.6-flash",
+   "prompt": "[Shot 1 0.0s-2.2s] Low-angle push-in as rain drips off the courier's hood. [Shot 2 2.2s-5.0s] Whip-pan follow as she sprints across the lantern-lit alley; splashing footsteps and distant thunder.",
+   "duration": 5,
+   "aspect_ratio": "auto",
+   "resolution": "1080p",
+   "generate_audio": "true",
+   "seed": 42,
+   "first_frame": [
+    "1",
+    0
+   ],
+   "extra_json": ""
+  }
+ },
+ "6": {
+  "class_type": "SaveVideo",
+  "_meta": {
+   "title": "Save Stage 2 Master"
+  },
+  "inputs": {
+   "video": [
+    "5",
+    0
+   ],
+   "filename_prefix": "video/seedance_stage2_26_master",
+   "format": "auto",
+   "codec": "auto"
+  }
+ },
+ "7": {
+  "class_type": "APIMODELSBalance",
+  "inputs": {}
+ }
+}

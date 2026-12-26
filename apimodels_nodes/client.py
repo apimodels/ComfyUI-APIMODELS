@@ -163,10 +163,12 @@ ENDPOINTS = {
 }
 # Shown first in each dropdown; the rest follow alphabetically.
 FEATURED = {
-    "image": ["nano-banana-3", "gpt-image-2", "gpt-image-2.6-flare", "gpt-image-2.6-sunburst", "nano-banana-2-1",
-              "gemini-3-pro-image", "doubao-seedream-5-0-pro", "flux-2-klein-4b", "kling-image-4.0", "qwen-image-2.1"],
-    "video": ["seedance-2.0", "seedance-2.0-fast", "kling-4.5", "kling-4.0", "veo-3.1-lite", "happywan",
-              "grok-imagine-video-1.5"],
+    "image": ["nano-banana-3", "doubao-seedream-5-5", "muse-image-2", "gpt-image-2", "gpt-image-2.6-flare",
+              "gpt-image-2.6-sunburst", "nano-banana-2-1", "gemini-3-pro-image", "doubao-seedream-5-0-pro",
+              "flux-2-klein-4b", "kling-image-4.0"],
+    "video": ["seedance-2.6", "seedance-2.6-flash", "seedance-2.0-mini", "dreamina-seedance-2-0-mini",
+              "seedance-2.0-fast", "seedance-2.0", "kling-4.5", "muse-video-2", "pixverse-v7", "happywan",
+              "veo-3.1-lite", "grok-imagine-video-1.5"],
     "audio": ["seed-tts-3.0", "minimax-speech-2.8-hd", "fish-s2.1-pro", "suno-v5", "eleven-sfx-v3", "kling-tts"],
     "chat": ["gemini-3-flash-preview", "gpt-6.3-astra", "claude-sonnet-5-5", "deepseek-v4-flash"],
 }
