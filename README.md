@@ -1,5 +1,7 @@
 # ComfyUI-APIMODELS — Every Image, Video, Audio & 3D Model in One Zero-VRAM Pack
 
+[![APIMODELS 30d Reliability](https://apimodels.app/api/v1/badge/overall.svg)](https://apimodels.app/reliability) [![Kling 4.5 Rate & Status](https://apimodels.app/api/v1/badge/kling-4.5.svg)](https://apimodels.app/models/kling-4.5) [![Seedance 2.0 Mini](https://apimodels.app/api/v1/badge/seedance-2.0-mini.svg)](https://apimodels.app/access/seedance-2-0-mini-fast-api) [![Nano Banana 3](https://apimodels.app/api/v1/badge/nano-banana-3.svg)](https://apimodels.app/models/nano-banana-3) [![GPT-6 Luna](https://apimodels.app/api/v1/badge/gpt-6-luna.svg)](https://apimodels.app/models/gpt-6-luna)
+
 **Languages:** **English** · [简体中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md)  
 **Try Free ($0.20 Trial Credit):** [apimodels.app/access/kling-4-5-free](https://apimodels.app/access/kling-4-5-free) · **Pricing vs fal.ai:** [apimodels.app/access/fal-ai-alternative](https://apimodels.app/access/fal-ai-alternative) · **Hosted MCP:** [apimodels.app/mcp](https://apimodels.app/mcp)
 
