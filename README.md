@@ -45,6 +45,11 @@ Workflows saved with v1.0 keep working unchanged.
 
 Ready-to-import workflows: [`./workflows/seedance-2-0-mini-batch-9ref.json`](./workflows/seedance-2-0-mini-batch-9ref.json) (`$0.1125` 5s Dreamina 2.0 Mini free-trial cut + 720p Official Direct 2.0 Fast social reel), [`./workflows/seedance-two-stage-mini-to-2-6.json`](./workflows/seedance-two-stage-mini-to-2-6.json) (Stage-1 `seedance-2.0-mini` draft → Stage-2 `seedance-2.6` master), [`./workflows/text-image-video.json`](./workflows/text-image-video.json), and [`./workflows/apimodels_keyframe_to_video_with_spicy_fallback.json`](./workflows/apimodels_keyframe_to_video_with_spicy_fallback.json).
 
+### Companion Studio: CharaCraft — Open-Source 2D Anime & Western Comic AI Character Studio (`4,479` MIT Assets + `/mcp`)
+
+- **GitHub (MIT)**: [github.com/stimQQ/characraft](https://github.com/stimQQ/characraft) · **Live Web Studio**: [characraft.wqtfdmscd.workers.dev](https://characraft.wqtfdmscd.workers.dev) · **Remote Streamable HTTP MCP**: [`https://characraft.wqtfdmscd.workers.dev/mcp`](https://characraft.wqtfdmscd.workers.dev/mcp)
+- Pair **`APIMODELS Image`** (`doubao-seedream-5-5`), **`APIMODELS Video`** (`happywan`), or local ComfyUI workflows with **4,479** text-free 2D anime & Western comic reference assets (**1,000** 3:2 character turnaround sheets, **1,400** ghost-mannequin outfits across 96 silhouettes × 15 colorways, **640** multi-color portraits, and **1,439** multi-angle 3D pose mannequins & ControlNet depth maps).
+
 ---
 
 ## Installation (Zero Extra `pip` Packages)
